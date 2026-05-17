@@ -1,5 +1,6 @@
 import {useQuery} from '@tanstack/react-query';
 import {getProductsQueryOptions} from '../api/products';
+import ProductCart from './ProductCart'
 
 export default function ProductsPage() {
     const {
@@ -18,10 +19,8 @@ export default function ProductsPage() {
             <h1>
                 Products
             </h1>
-            {data.map((product: any) => (
-                    <div key={product.id}>
-                        {product.title}
-                    </div>
+            {data.map((p: any) => (
+                <ProductCart id={p.id} title={p.title} thumbnail={p.thumbnail} price={p.price} category={p.category}/>
             ))}
         </div>
     )
